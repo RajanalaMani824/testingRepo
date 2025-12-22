@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test('test the mock data', async ({ page }) => {
+test.only('test the mock data', async ({ page }) => {
     await page.route('*/**/api/v1/fruits', async (route) => {
         const json = [
             { name: 'mani rajanala', id: 13 },
@@ -16,7 +16,7 @@ test('test the mock data', async ({ page }) => {
     await expect(page.getByText('mani', { exact: true })).toBeVisible()
 })
 
-test('api request mocking in get', async ({ page }) => {
+test.only('api request mocking in get', async ({ page }) => {
     await page.route('*/**/api/v1/fruits/', async (route) => {
         const json = [
             { name: 'mani rajanala', id: 12 },
@@ -28,7 +28,7 @@ test('api request mocking in get', async ({ page }) => {
     await expect(page.getByText('mani', { exact: true })).toBeVisible()
 })
 
-test('api response mocking', async ({ page }) => {
+test.only('api response mocking', async ({ page }) => {
     await page.route('*/**/api/v1/fruits/', async (route) => {
 
         let response = await route.fetch();
